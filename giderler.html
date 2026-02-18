@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diğer Giderler</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Diğer Giderler</h1>
+    <nav>
+      <a href="index.html">Daireler</a>
+      <a class="active" href="giderler.html">Diğer Giderler</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Yeni Gider Ekle</h2>
+      <form id="expenseForm" class="grid-form">
+        <label>
+          Gider Adı
+          <input id="expenseName" type="text" required placeholder="Örn: Asansör Bakımı" />
+        </label>
+        <label>
+          Tutar (₺)
+          <input id="expenseAmount" type="number" min="0" step="0.01" required placeholder="1000" />
+        </label>
+        <label>
+          Tarih
+          <input id="expenseDate" type="date" required />
+        </label>
+        <button type="submit">Gider Kaydet</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Gider Listesi</h2>
+      <div class="panel-header">
+        <strong id="totalExpenses">Toplam: ₺0,00</strong>
+        <button id="printExpensesBtn" type="button">Listeyi Yazdır</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Gider Adı</th>
+            <th>Tutar</th>
+            <th>Tarih</th>
+            <th>İşlem</th>
+          </tr>
+        </thead>
+        <tbody id="expenseTableBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="storage.js"></script>
+  <script src="giderler.js"></script>
+</body>
+</html>

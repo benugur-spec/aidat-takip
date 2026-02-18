@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aidat Takip - Daireler</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Aidat Takip Programı</h1>
+    <nav>
+      <a class="active" href="index.html">Daireler</a>
+      <a href="giderler.html">Diğer Giderler</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Yeni Daire Ekle</h2>
+      <form id="addApartmentForm" class="grid-form">
+        <label>
+          Daire No
+          <input type="text" id="apartmentNo" required placeholder="Örn: 12" />
+        </label>
+        <label>
+          İsim
+          <input type="text" id="residentName" required placeholder="Ad Soyad" />
+        </label>
+        <label>
+          Aylık Aidat Tutarı (₺)
+          <input type="number" min="0" step="0.01" id="monthlyFee" required placeholder="1500" />
+        </label>
+        <button type="submit">Daireyi Kaydet</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Daire Listesi</h2>
+      <div id="apartmentList" class="list"></div>
+    </section>
+  </main>
+
+  <script src="storage.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>

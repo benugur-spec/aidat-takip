@@ -1,0 +1,35 @@
+
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daire Detayı</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="detailTitle">Daire Detayı</h1>
+    <nav>
+      <a href="index.html">Daireler</a>
+      <a href="giderler.html">Diğer Giderler</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel" id="summaryPanel"></section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Ay Durumları</h2>
+        <button id="printStatusBtn" type="button">Durumu Yazdır</button>
+      </div>
+      <p class="muted">Yeşil: Ödendi, Kırmızı: Ödenmedi.</p>
+      <div id="monthGrid" class="month-grid"></div>
+    </section>
+  </main>
+
+  <script src="storage.js"></script>
+  <script src="daire.js"></script>
+</body>
+</html>
