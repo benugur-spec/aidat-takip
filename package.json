@@ -1,0 +1,49 @@
+{
+  "name": "aidat-takip",
+  "version": "1.0.0",
+  "description": "Aidat takip uygulamasi - Windows MSI kurulum paketi",
+  "main": "electron-main.js",
+  "author": "aidat-takip",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:msi": "electron-builder --win msi",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.aidattakip.app",
+    "productName": "Aidat Takip",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "*.html",
+      "*.js",
+      "*.css",
+      "electron-main.js"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "msi",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "AidatTakip-${version}-Setup.${ext}"
+    },
+    "msi": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Aidat Takip"
+    }
+  }
+}

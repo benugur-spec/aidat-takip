@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="tr">
 <head>
@@ -21,11 +20,17 @@
 
     <section class="panel">
       <div class="panel-header">
-        <h2>Ay Durumları</h2>
+        <h2>Aidat Ay Durumları</h2>
         <button id="printStatusBtn" type="button">Durumu Yazdır</button>
       </div>
       <p class="muted">Yeşil: Ödendi, Kırmızı: Ödenmedi.</p>
       <div id="monthGrid" class="month-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Diğer Gider Borçları</h2>
+      <p class="muted">Diğer giderler her daire için ayrıca borç olarak eklenir. Buradan gider bazında ödendi/ödenmedi işaretleyebilirsiniz.</p>
+      <div id="expenseDebtList" class="list"></div>
     </section>
   </main>
 

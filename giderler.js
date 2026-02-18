@@ -26,7 +26,11 @@ function renderExpenses() {
   expenseTableBody.querySelectorAll("button[data-delete-id]").forEach((button) => {
     button.addEventListener("click", () => {
       const dataNow = loadData();
-      dataNow.expenses = dataNow.expenses.filter((item) => item.id !== button.dataset.deleteId);
+      const deletedId = button.dataset.deleteId;
+      dataNow.expenses = dataNow.expenses.filter((item) => item.id !== deletedId);
+      dataNow.apartments.forEach((apartment) => {
+        apartment.paidExpenseIds = (apartment.paidExpenseIds || []).filter((id) => id !== deletedId);
+      });
       saveData(dataNow);
       renderExpenses();
     });

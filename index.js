@@ -1,15 +1,6 @@
 const form = document.getElementById("addApartmentForm");
 const apartmentList = document.getElementById("apartmentList");
 
-function calcApartmentSummary(apartment) {
-  const dueMonths = currentMonthIndex() + 1;
-  const paidCount = (apartment.paidMonths || []).filter(Boolean).slice(0, dueMonths).length;
-  const unpaidCount = dueMonths - paidCount;
-  const debt = unpaidCount * Number(apartment.monthlyFee || 0);
-
-  return { dueMonths, paidCount, unpaidCount, debt };
-}
-
 function renderApartments() {
   const data = loadData();
   if (!data.apartments.length) {
@@ -18,8 +9,8 @@ function renderApartments() {
   }
 
   apartmentList.innerHTML = data.apartments.map((apt) => {
-    const { paidCount, unpaidCount, debt } = calcApartmentSummary(apt);
-    const hasDebt = debt > 0;
+    const summary = calculateApartmentSummary(apt, data.expenses);
+    const hasDebt = summary.totalDebt > 0;
 
     return `
       <article class="card">
@@ -27,9 +18,12 @@ function renderApartments() {
           <strong>Daire ${apt.no} - ${apt.name}</strong>
           <p class="muted">Aidat: ₺${Number(apt.monthlyFee).toLocaleString("tr-TR", { minimumFractionDigits: 2 })}</p>
           <p>
-            Ödenen ay: ${paidCount} | Ödenmeyen ay: ${unpaidCount}
+            Aidat (bu aya kadar) → Ödenen: ${summary.paidAidatCount} | Ödenmeyen: ${summary.unpaidAidatCount}
+          </p>
+          <p>
+            Diğer gider → Ödenmeyen kayıt: ${summary.unpaidExtraCount}
             <span class="status ${hasDebt ? "debt" : "ok"}">
-              ${hasDebt ? `Borç: ₺${debt.toLocaleString("tr-TR", { minimumFractionDigits: 2 })}` : "Borç Yok"}
+              ${hasDebt ? `Toplam Borç: ₺${summary.totalDebt.toLocaleString("tr-TR", { minimumFractionDigits: 2 })}` : "Borç Yok"}
             </span>
           </p>
         </div>
@@ -53,7 +47,8 @@ form.addEventListener("submit", (event) => {
     no,
     name,
     monthlyFee,
-    paidMonths: Array(12).fill(false)
+    paidMonths: Array(12).fill(false),
+    paidExpenseIds: []
   });
   saveData(data);
   form.reset();

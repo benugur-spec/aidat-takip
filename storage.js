@@ -35,3 +35,26 @@ function monthNames() {
 function currentMonthIndex() {
   return new Date().getMonth();
 }
+
+function calculateApartmentSummary(apartment, allExpenses = []) {
+  const dueMonths = currentMonthIndex() + 1;
+  const paidMonths = (apartment.paidMonths || []);
+  const paidAidatCount = paidMonths.slice(0, dueMonths).filter(Boolean).length;
+  const unpaidAidatCount = dueMonths - paidAidatCount;
+  const aidatDebt = unpaidAidatCount * Number(apartment.monthlyFee || 0);
+
+  const paidExpenseIds = apartment.paidExpenseIds || [];
+  const unpaidExpenses = allExpenses.filter((expense) => !paidExpenseIds.includes(expense.id));
+  const unpaidExtraCount = unpaidExpenses.length;
+  const extraDebt = unpaidExpenses.reduce((sum, expense) => sum + Number(expense.amount || 0), 0);
+
+  return {
+    dueMonths,
+    paidAidatCount,
+    unpaidAidatCount,
+    aidatDebt,
+    unpaidExtraCount,
+    extraDebt,
+    totalDebt: aidatDebt + extraDebt
+  };
+}
